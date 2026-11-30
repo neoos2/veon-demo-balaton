@@ -1,0 +1,30 @@
+---
+// Client photo as a responsive WebP <img> with srcset. Files live in public/img as <name>-<width>.webp.
+// Paths are relative (img/…) because the demo is published in a GitHub Pages sub-folder.
+interface Props {
+  name: string;
+  widths: number[];
+  width: number;
+  height: number;
+  alt: string;
+  sizes: string;
+  caption?: string;
+  render?: boolean; // true for a visualization: the caption gets the «Візуалізація» note
+  class?: string;
+  delay?: number; // reveal stagger in ms
+}
+const { name, widths, width, height, alt, sizes, caption, render = false, class: cls, delay = 0 } = Astro.props;
+const sorted = [...widths].sort((a, b) => a - b);
+const srcset = sorted.map((w) => `img/${name}-${w}.webp ${w}w`).join(", ");
+const fallback = `img/${name}-${sorted[Math.min(1, sorted.length - 1)]}.webp`;
+---
+<figure class:list={["photo", cls]}>
+  <div class="photo__frame" data-reveal style={delay ? `--reveal-delay:${delay}ms` : undefined}>
+    <img src={fallback} srcset={srcset} sizes={sizes} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+  </div>
+  {(caption || render) && (
+    <figcaption class="photo__cap">
+      {caption}{render && <span class="photo__render">Візуалізація</span>}
+    </figcaption>
+  )}
+</figure>

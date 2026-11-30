@@ -1,0 +1,408 @@
+---
+// Balaton Village demo homepage. Design: design/concept.md («Ціна видна з вулиці»). Facts: veon/client.json only.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Photo from "../components/Photo.astro";
+import Logo from "../components/Logo.astro";
+import fontMain from "../assets/fonts/FixelText-Regular.woff2?url";
+import fontDisplay from "../assets/fonts/FixelDisplay-Light.woff2?url";
+import "../styles/site.css";
+
+const TEL = "tel:+380671133777";
+const PHONE = "+380 67 113 37 77";
+const EMAIL = "balaton@balaton.ua";
+const HOURS = "щодня 10:00–17:00";
+const ADDRESS = "с.\u00a0Нові Петрівці, вул.\u00a0Озерна,\u00a01";
+const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Нові Петрівці, вулиця Озерна, 1, Київська область")}`;
+const SOON = "Розділ у розробці";
+const socials = [
+  { name: "Instagram", url: "https://www.instagram.com/balaton_village/" },
+  { name: "Facebook", url: "https://www.facebook.com/balaton.ua" },
+  { name: "YouTube", url: "https://www.youtube.com/@BalatonVillage" },
+];
+const nav = [
+  { href: "#budynky", label: "Будинки" },
+  { href: "#umovy", label: "Умови покупки" },
+  { href: "#mistechko", label: "Містечко" },
+  { href: "#budivnytstvo", label: "Як будуємо" },
+  { href: "#vizyt", label: "Контакти" },
+];
+
+// Price ruler: real scale 60 000–220 000 $; positions are computed from the prices in client.json (C-011).
+const MIN = 60000, MAX = 220000;
+const pos = (v: number) => `${(((v - MIN) / (MAX - MIN)) * 100).toFixed(2)}%`;
+const marks = [
+  { v: 62000, price: "62 000 $", what: "таунхаус, одноповерховий", extra: "за єОселею 67 500 $", href: "#tier-62" },
+  { v: 119900, price: "119 900 $", what: "дуплекси", extra: "", href: "#tier-119" },
+  { v: 219900, price: "219 900 $", what: "котедж", extra: "", href: "#tier-219" },
+];
+// Decorative scale ticks: rendered through CSS attr(data-v), they are not prices.
+const ticks = [60000, 100000, 140000, 180000, 220000].map((v) => ({ x: pos(v), v: `${v / 1000} тис.` }));
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Balaton Village",
+  telephone: "+380671133777",
+  email: EMAIL,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Озерна, 1",
+    addressLocality: "с. Нові Петрівці",
+    addressRegion: "Київська область",
+    addressCountry: "UA",
+  },
+  openingHours: "Mo-Su 10:00-17:00",
+  sameAs: socials.map((s) => s.url),
+};
+---
+<Base
+  lang="uk"
+  title="Будинки в Нових Петрівцях від 62 000 $ — Balaton Village"
+  description="Котеджне містечко Balaton Village у Нових Петрівцях, 10 хв до Києва: будинки від 62 000 $, єОселя, розтермінування. Перегляд щодня 10:00–17:00."
+>
+  <Fragment slot="head">
+    <link rel="preload" href={fontMain} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F3F8F9" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header class="site-header" slot="header" data-rec="R-004">
+    <div class="container site-header__in">
+      <a class="logo" href="#top" aria-label="Balaton Village, на початок сторінки"><Logo /></a>
+      <nav class="nav" aria-label="Розділи сторінки">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-header__act">
+        <a class="site-header__phone" href={TEL}>{PHONE}</a>
+        <a class="btn btn--primary" href={TEL}>Записатися на перегляд</a>
+      </div>
+      <a class="icon-btn site-header__call" href={TEL} aria-label={`Подзвонити: ${PHONE}`}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3.5h-2a1.2 1.2 0 0 0-1.2 1.3c.7 8.3 7.5 15.1 15.8 15.8a1.2 1.2 0 0 0 1.3-1.2v-2.3a1 1 0 0 0-.8-1l-3.4-.8a1 1 0 0 0-1 .3l-1.4 1.5a12.2 12.2 0 0 1-5.2-5.2l1.5-1.4a1 1 0 0 0 .3-1l-.8-3.4a1 1 0 0 0-1-.8z"/></svg>
+      </a>
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Меню">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <div class="menu__panel">
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+          <p class="menu__contact"><a href={TEL}>{PHONE}</a><span>{HOURS}</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <!-- 1. Hero: the street and the price line under it -->
+  <Section id="hero" rec="R-001,SE-R001,SE-R005,G-R003,M-R003" class="hero">
+    <div class="container">
+      <div class="hero__top">
+        <h1 class="hero__title" data-rec="SE-R002">Свій будинок у&nbsp;Нових Петрівцях від&nbsp;62&nbsp;000&nbsp;$</h1>
+        <div class="hero__side">
+          <p class="hero__lead">Котеджне містечко Balaton Village, 10&nbsp;хв до Києва. Таунхауси, дуплекси й котеджі від забудовника.</p>
+          <p class="hero__acts">
+            <a class="btn btn--primary" href={TEL}>Записатися на перегляд</a>
+            <a class="link" href="#budynky">Обрати будинок</a>
+          </p>
+          <p class="hero__phone"><a href={TEL}>{PHONE}</a>, {HOURS}</p>
+        </div>
+      </div>
+      <picture class="hero__pano">
+        <source media="(max-width: 639px)" srcset="img/hero-m-700.webp 700w, img/hero-m-1000.webp 1000w" sizes="100vw" width="1000" height="674" />
+        <img
+          src="img/hero-wide-1400.webp"
+          srcset="img/hero-wide-960.webp 960w, img/hero-wide-1400.webp 1400w, img/hero-wide-2000.webp 2000w"
+          sizes="(min-width: 1440px) 1312px, calc(100vw - 48px)"
+          width="2000" height="585"
+          alt="Вулиця Balaton Village: ряд будинків із цегли й дерева за газоном"
+          fetchpriority="high" decoding="async"
+          data-rec="R-016"
+        />
+      </picture>
+      <nav class="ruler" aria-label="Ціни будинків">
+        <div class="ruler__line" aria-hidden="true">
+          <span class="ruler__fill"></span>
+          {ticks.map((t, i) => <span class:list={["ruler__tick", i === 0 && "ruler__tick--first", i === ticks.length - 1 && "ruler__tick--last"]} style={`--x:${t.x}`} data-v={t.v}></span>)}
+          {marks.map((m) => <span class="ruler__pin" style={`--x:${pos(m.v)}`}></span>)}
+        </div>
+        <ol class="ruler__marks">
+          {marks.map((m, i) => (
+            <li class={`ruler__mark ruler__mark--${i}`} style={`--x:${pos(m.v)}`}>
+              <a href={m.href}>
+                <strong>{m.price}</strong>
+                <span>{m.what}</span>
+                {m.extra && <span class="ruler__extra">{m.extra}</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </Section>
+
+  <!-- 2. Catalogue by three price tiers -->
+  <Section id="budynky" rec="R-002,R-003,R-010" class="budynky">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Три ціни: від 62&nbsp;000 до 219&nbsp;900&nbsp;$</h2>
+        <p>Ціни в доларах, як на сторінках будинків забудовника, станом на 30.11.2026. Наявність конкретного будинку уточнює відділ продажів.</p>
+      </div>
+
+      <article class="tier" id="tier-62" aria-labelledby="tier-62-h">
+        <div class="tier__scale" aria-hidden="true" style={`--x:${pos(62000)}`}><span class="tier__pin"></span></div>
+        <div class="tier__price">
+          <p class="price" id="tier-62-h"><span class="price__from">від</span> 62&nbsp;000&nbsp;$</p>
+          <p class="tier__sub">за єОселею 67&nbsp;500&nbsp;$</p>
+        </div>
+        <div class="tier__body">
+          <div class="unit">
+            <h3>Таунхаус 90&nbsp;м²</h3>
+            <dl class="spec">
+              <div><dt>Ділянка</dt><dd>1,5 сотки</dd></div>
+              <div><dt>Поверхи</dt><dd>2</dd></div>
+              <div><dt>Спальні</dt><dd>2</dd></div>
+            </dl>
+            <p class="unit__acts"><a class="link" href={TEL}>Записатися на перегляд</a></p>
+          </div>
+          <div class="unit">
+            <h3>Таунхауси нової черги 84 і&nbsp;113&nbsp;м²</h3>
+            <p class="unit__status"><span class="status status--progress">готовність 90%</span></p>
+            <dl class="spec">
+              <div><dt>Ділянка</dt><dd>від 1,25 сотки</dd></div>
+              <div><dt>Спальні</dt><dd>2–3</dd></div>
+              <div><dt>Паркування</dt><dd>2 місця</dd></div>
+            </dl>
+            <p class="unit__acts"><a class="link" href={TEL}>Записатися на перегляд</a></p>
+          </div>
+          <div class="unit">
+            <h3>Одноповерховий будинок 117&nbsp;м²</h3>
+            <p class="unit__status"><span class="status status--build">будується</span></p>
+            <dl class="spec">
+              <div><dt>Ділянка</dt><dd>1,5 сотки</dd></div>
+              <div><dt>Спальні</dt><dd>3</dd></div>
+              <div><dt>Тераса</dt><dd>36 м²</dd></div>
+            </dl>
+            <p class="unit__acts"><a class="link" href={TEL}>Записатися на перегляд</a></p>
+          </div>
+          <Photo class="tier__photo" name="townhouse-new" widths={[720, 1020]} width={1020} height={560}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            alt="Таунхауси нової черги: двоповерхові будинки вздовж вулиці" caption="Таунхауси нової черги" render />
+        </div>
+      </article>
+
+      <article class="tier tier--duplex" id="tier-119" aria-labelledby="tier-119-h">
+        <div class="tier__scale" aria-hidden="true" style={`--x:${pos(119900)}`}><span class="tier__pin"></span></div>
+        <div class="tier__price">
+          <p class="price" id="tier-119-h"><span class="price__from">від</span> 119&nbsp;900&nbsp;$</p>
+        </div>
+        <div class="tier__body">
+          <div class="unit unit--group">
+            <h3>Дуплекси 110, 121 і&nbsp;141&nbsp;м²</h3>
+            <p class="unit__note">3 спальні в кожному</p>
+            <ul class="sub">
+              <li><strong>110&nbsp;м²</strong><span>ділянка 2,75 сотки</span></li>
+              <li><strong>121&nbsp;м²</strong><span>ділянка 2,85 сотки, тераса</span><span class="status status--build">будується</span></li>
+              <li><strong>141&nbsp;м²</strong><span>ділянка 2,65 сотки</span><span class="status status--ready">готові</span></li>
+            </ul>
+            <p class="unit__acts"><a class="link" href={TEL}>Записатися на перегляд</a></p>
+          </div>
+          <div class="pair">
+            <Photo class="pair__big" name="duplex-141" widths={[600, 900, 1306]} width={1306} height={972}
+              sizes="(min-width: 1024px) 38vw, 100vw" alt="Дуплекс 141 м² з газоном перед будинком" caption="Дуплекс 141 м²" />
+            <Photo class="pair__small" name="duplex-121" widths={[600, 900, 1400]} width={1400} height={933}
+              sizes="(min-width: 1024px) 22vw, 100vw" alt="Дуплекс нової черги 121 м² з терасою" caption="Дуплекс 121 м²" render delay={60} />
+          </div>
+        </div>
+      </article>
+
+      <article class="tier tier--mirror" id="tier-219" aria-labelledby="tier-219-h">
+        <div class="tier__scale" aria-hidden="true" style={`--x:${pos(219900)}`}><span class="tier__pin"></span></div>
+        <Photo class="tier__photo" name="cottage" widths={[800, 1200, 1879]} width={1879} height={1136}
+          sizes="(min-width: 1024px) 55vw, 100vw" alt="Котедж Balaton Village на вулиці з хвойними деревами" caption="Котедж 193 м²" />
+        <div class="tier__side">
+          <div class="tier__price">
+            <p class="price" id="tier-219-h">219&nbsp;900&nbsp;$</p>
+          </div>
+          <div class="unit">
+            <h3>Котедж 193&nbsp;м²</h3>
+            <dl class="spec">
+              <div><dt>Ділянка</dt><dd>6 соток</dd></div>
+              <div><dt>Спальні</dt><dd>4</dd></div>
+            </dl>
+            <p class="unit__acts"><a class="link" href={TEL}>Записатися на перегляд</a></p>
+          </div>
+        </div>
+      </article>
+
+      <div class="offscale">
+        <div class="offscale__item">
+          <h3>Смарт-будинки 45–65&nbsp;м²</h3>
+          <p><strong>1&nbsp;300&nbsp;$/м²</strong>, ціна уточнюється. Один поверх, 2–3 кімнати, власний дворик.</p>
+          <p class="muted">Комплектації: White box, з ремонтом, з меблями й технікою.</p>
+        </div>
+        <div class="offscale__item">
+          <h3>Квартири 63&nbsp;м²</h3>
+          <p><span class="status status--build">будується</span></p>
+          <p class="muted">Ціну уточнює відділ продажів.</p>
+        </div>
+        <p class="offscale__more">
+          <FutureLink note={SOON} class="fl">Всі будинки</FutureLink>
+          <FutureLink note={SOON} class="fl">Генплан і наявність</FutureLink>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. Payment terms on the brand field -->
+  <Section id="umovy" rec="R-003" class="umovy">
+    <div class="container umovy__in">
+      <h2>єОселя або розтермінування до&nbsp;5&nbsp;років</h2>
+      <div class="umovy__main">
+        <div class="big">
+          <p><span class="big__num">до 5 років</span><span class="big__cap">розтермінування від забудовника, таунхауси нової черги</span></p>
+          <p><span class="big__num">від 20%</span><span class="big__cap">перший внесок</span></p>
+        </div>
+      </div>
+      <div class="umovy__eo">
+        <p class="umovy__num">67&nbsp;500&nbsp;$</p>
+        <p>за програмою єОселя: таунхаус і одноповерховий будинок.</p>
+      </div>
+      <div class="umovy__more">
+        <h3>Ремонт під ключ від забудовника</h3>
+        <p>Для смарт-будинків є три комплектації: White box, з ремонтом, з меблями й технікою.</p>
+      </div>
+      <div class="umovy__act">
+        <a class="btn btn--line btn--on-field" href={TEL}>Уточнити умови</a>
+        <p>Умови для вашого будинку пояснить відділ продажів: <a href={TEL}>{PHONE}</a>, {HOURS}.</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. Life in the village -->
+  <Section id="mistechko" rec="R-005" class="mistechko">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Садок, магазин і охорона поруч</h2>
+      </div>
+      <div class="mistechko__grid">
+        <Photo class="mistechko__main" name="townhouse" widths={[700, 1000, 1500]} width={1500} height={1169}
+          sizes="(min-width: 1024px) 56vw, 100vw" alt="Таунхауси Balaton Village і двір перед ними" caption="Таунхауси в містечку" />
+        <ul class="places">
+          <li><h3>Власна охорона</h3><p>Закрита територія, камери, патрулювання.</p></li>
+          <li><h3>Дитячий садок «Лямалюк»</h3><p>На території містечка.</p></li>
+          <li><h3>Супермаркет BOX MARKET</h3><p>На території містечка.</p></li>
+          <li><h3>Поштомат Нової пошти</h3><p>На території містечка.</p></li>
+          <li><h3>Кооператив мешканців</h3></li>
+          <li><h3>Кінний клуб Balaton Horse Club</h3><p>З поні-клубом для дітей.</p></li>
+          <li><h3>Національний парк «Межигір'я»</h3><p>15&nbsp;хв від містечка.</p></li>
+        </ul>
+        <div class="mistechko__small">
+          <Photo class="ms-a" name="kindergarten" widths={[600, 860]} width={860} height={960}
+            sizes="(min-width: 1024px) 20vw, 50vw" alt="Фасад дитячого садка «Ля Малюк»" caption="Дитячий садок «Лямалюк»" />
+          <Photo class="ms-b" name="horse-club" widths={[600, 900, 1400]} width={1400} height={933}
+            sizes="(min-width: 1024px) 34vw, 100vw" alt="Дівчинка верхи на коні в манежі кінного клубу" caption="Кінний клуб Balaton Horse Club" delay={60} />
+        </div>
+        <div class="mistechko__act">
+          <p class="mistechko__acts">
+            <a class="btn btn--primary" href={TEL}>Приїхати подивитися</a>
+            <a class="btn btn--line" href={MAP} rel="noopener" target="_blank">Маршрут</a>
+          </p>
+          <p class="muted">Перегляд {HOURS}, <a href={TEL}>{PHONE}</a></p>
+          <FutureLink note={SOON} class="fl">Відгуки мешканців</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. How it is built -->
+  <Section id="budivnytstvo" class="budivnytstvo">
+    <div class="container budivnytstvo__grid">
+      <Photo class="bud__photo" name="facade" widths={[700, 1001]} width={1001} height={1500}
+        sizes="(min-width: 1024px) 38vw, 100vw" alt="Фасад будинку: цегла, дерев'яні панелі й темна покрівля" caption="Фасад: цегла, панелі NICHIHA" />
+      <div class="bud__body">
+        <h2>Цегла М-100 і всі мережі централізовані</h2>
+        <dl class="facts">
+          <div><dt>М-100</dt><dd>стіни з керамічної цегли</dd></div>
+          <div><dt>150&nbsp;мм</dt><dd>базальтове утеплення фасаду</dd></div>
+          <div><dt>250&nbsp;мм</dt><dd>утеплення покрівлі</dd></div>
+          <div><dt>Моноліт</dt><dd>фундамент</dd></div>
+          <div><dt>NICHIHA</dt><dd>фасадні панелі, Японія</dd></div>
+          <div><dt>Salamander</dt><dd>вікна</dd></div>
+        </dl>
+        <h3>Мережі</h3>
+        <p class="nets">Газ, електрика 10&nbsp;кВт, каналізація і водогін. Вода зі свердловини 186&nbsp;м у таунхаусах і 170&nbsp;м у котеджах. У комплектації таунхаусів двоконтурний котел.</p>
+        <h3>Стадії будівництва</h3>
+        <ul class="stages">
+          <li>
+            <span class="stages__name">Таунхауси нової черги</span>
+            <span class="stages__val">готовність 90%</span>
+            <span class="bar" data-reveal aria-hidden="true"><span class="bar__fill"></span></span>
+          </li>
+          <li><span class="stages__name">Дуплекси 121&nbsp;м²</span><span class="stages__val">будується</span></li>
+          <li><span class="stages__name">Одноповерхові будинки 117&nbsp;м²</span><span class="stages__val">будується</span></li>
+        </ul>
+        <Photo class="bud__site" name="construction" widths={[560, 795]} width={795} height={907}
+          sizes="(min-width: 1024px) 18vw, 60vw" alt="Таунхауси нової черги під час будівництва" caption="Нова черга: будівництво на фінальній стадії" />
+        <p class="bud__more">
+          <a class="link" href={socials[2].url} rel="noopener" target="_blank">Відео з будівництва на YouTube</a>
+          <FutureLink note={SOON} class="fl">Онлайн-трансляція будівництва</FutureLink>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. Visit -->
+  <Section id="vizyt" class="vizyt">
+    <div class="container vizyt__in">
+      <h2>Приїжджайте на Озерну, 1</h2>
+      <p class="vizyt__addr">{ADDRESS}</p>
+      <dl class="vizyt__facts">
+        <div><dt>Перегляд</dt><dd>{HOURS}</dd></div>
+        <div><dt>Дорога</dt><dd>10&nbsp;хв до Києва</dd></div>
+        <div><dt>E-mail</dt><dd><a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+      </dl>
+      <p class="vizyt__acts">
+        <a class="btn btn--primary" href={TEL}>Подзвонити {PHONE}</a>
+        <a class="btn btn--line" href={MAP} rel="noopener" target="_blank">Маршрут</a>
+      </p>
+    </div>
+  </Section>
+
+  <footer class="site-footer" slot="footer">
+    <div class="container site-footer__in">
+      <a class="logo" href="#top" aria-label="Balaton Village, на початок сторінки"><Logo /></a>
+      <div class="f-group">
+        <h2 class="f-title">Контакти</h2>
+        <p>{ADDRESS}<br />{HOURS}</p>
+        <p><a href={TEL}>{PHONE}</a><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      </div>
+      <div class="f-group">
+        <h2 class="f-title">Соцмережі</h2>
+        <ul>{socials.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.name}</a></li>)}</ul>
+      </div>
+      <div class="f-group">
+        <h2 class="f-title">Розділи</h2>
+        <ul class="f-soon">
+          {["Генплан і наявність", "Відгуки мешканців", "Блог", "Політика конфіденційності"].map((t) => (
+            <li><FutureLink note={SOON} class="fl">{t}</FutureLink></li>
+          ))}
+        </ul>
+      </div>
+      <p class="site-footer__base">Balaton Village, котеджне містечко в Нових Петрівцях</p>
+    </div>
+  </footer>
+
+  <nav class="dock" slot="footer" aria-label="Швидкі дії" data-rec="R-005">
+    <a class="btn btn--primary" href={TEL}>Подзвонити</a>
+    <a class="btn btn--line" href="#budynky">Будинки</a>
+  </nav>
+</Base>
+
+<script>
+  import "../scripts/ui.ts";
+</script>

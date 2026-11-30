@@ -1,0 +1,56 @@
+/* Hallmark · shape: price-street · genre: modern-minimal · theme: custom · job: buy · idea: "Ціна видна з вулиці: панорама містечка і лінійка цін від 62 000 $ до 219 900 $" · vibe: "світло, точно, ціни відкрито, справжнє містечко"
+ * paper: #F3F8F9 · accent: #296B79 (field #5CA9B9) · display: Fixel Display · body: Fixel Text · hero: заголовок з ціною над панорамою вулиці, під нею лінійка трьох цін · nav: logo, 5 anchors, phone + call button · footer: light, three groups, no wordmark · imagery: client photos · signature: лінійка цін під панорамою, що стає віссю каталогу
+ * axes: light/grotesk-light/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (expression), the price ruler under the panorama carries the idea and becomes the catalogue spine with sticky tier prices */
+/* Hallmark · answer 28a · the LCP is the hero <img> in index.astro (fetchpriority=high, not lazy); Photo.astro serves only below-the-fold photos */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+
+/* Fixel (MacPaw, SIL OFL 1.1), self-hosted from github.com/macpaw/fixel, fonts/webfonts. */
+@font-face { font-family: "Fixel Display"; src: url("../assets/fonts/FixelDisplay-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Display"; src: url("../assets/fonts/FixelDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("../assets/fonts/FixelText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("../assets/fonts/FixelText-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). Breakpoints: 640, 1024, 1200, 1440 px. */
+:root {
+  --color-bg: #F3F8F9;
+  --color-surface: #E3EDEF;
+  --color-text: #16272A;
+  --color-muted: #4E6468;
+  --color-primary: #1C464F;
+  --color-on-primary: #F3F8F9;
+  --color-accent: #296B79;
+  --color-accent-ink: #F3F8F9;
+  --color-field: #5CA9B9;
+  --color-rule: #A5B9C2;
+  --shadow-header: 0 1px 2px rgb(22 39 42 / 0.12);
+
+  --font-display: "Fixel Display", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+
+  --fs-cap: 0.9375rem;   /* 15 */
+  --fs-body: 1.0625rem;  /* 17 */
+  --fs-h3: 1.5625rem;    /* 25 */
+  --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.0625rem);        /* 49 */
+  --fs-price: clamp(2.5rem, 1.9rem + 2.4vw, 3.8125rem); /* 61 */
+  --fs-big: clamp(3rem, 1.8rem + 5vw, 6rem);
+  --fs-h1: clamp(2.4rem, 1.1rem + 5.2vw, 5.25rem);      /* 84 */
+  --lh-display: 1.05;
+  --track-display: -0.02em;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+
+  --radius: 6px;
+  --radius-photo: 4px;
+  --control-h: 48px;
+  --header-h: 0px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 120ms;
+  --space: 24px;
+  --container: 1360px;
+}
+@media (min-width: 640px) { :root { --space: 40px; } }
+@media (min-width: 1024px) { :root { --header-h: 76px; } }
+@media (min-width: 1440px) { :root { --space: 64px; } }
